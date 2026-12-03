@@ -257,6 +257,15 @@ product**, select a product section, and choose **Add block > Apps > Wishlist
 heart button**. Its block settings control the button size, outline color, and
 position.
 
+### Manage wishlist saves in the app admin
+
+Open the embedded app in Shopify admin and select **Wishlist** in the app
+navigation. The page shows the number of saved entries per product handle and
+the total number of saves for the current shop. It does not expose customer
+IDs or email addresses. To remove all customers' saves for one product, choose
+**Clear saves** and confirm the action. The delete is restricted to the
+authenticated shop.
+
 The Liquid blocks supply accessible markup and Theme Editor settings, the CSS
 styles the responsive animated buttons, and vanilla JavaScript toggles their
 state and calls the app proxy. The proxy authenticates Shopify-signed requests
