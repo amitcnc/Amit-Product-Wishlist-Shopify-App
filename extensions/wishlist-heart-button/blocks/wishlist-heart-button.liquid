@@ -1,0 +1,71 @@
+{% if request.page_type == 'product' and product %}
+  <div
+    class="wishlist-heart-block wishlist-heart-block--{{ block.settings.position }}"
+    style="--wishlist-button-size: {{ block.settings.button_size }}px; --wishlist-heart-color: {{ block.settings.heart_color }};"
+    {{ block.shopify_attributes }}
+  >
+    <button
+      class="wishlist-heart-button"
+      type="button"
+      aria-label="{{ 'wishlist.add' | t | escape }}"
+      aria-pressed="false"
+      data-wishlist-toggle
+      data-label-add="{{ 'wishlist.add' | t | escape }}"
+      data-label-remove="{{ 'wishlist.remove' | t | escape }}"
+      data-product-handle="{{ product.handle | escape }}"
+      data-product-name="{{ product.title | escape }}"
+      data-proxy-url="/apps/wishlist"
+    >
+      <svg
+        class="wishlist-heart-button__icon"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z" />
+      </svg>
+    </button>
+  </div>
+{% endif %}
+
+{{ 'wishlist-heart-button.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'wishlist-heart-button.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Wishlist heart button",
+  "target": "section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "button_size",
+      "min": 44,
+      "max": 72,
+      "step": 4,
+      "unit": "px",
+      "label": "Button size",
+      "default": 48
+    },
+    {
+      "type": "color",
+      "id": "heart_color",
+      "label": "Outline heart color",
+      "default": "#1f2937"
+    },
+    {
+      "type": "select",
+      "id": "position",
+      "label": "Position",
+      "options": [
+        { "value": "top_right", "label": "Top right" },
+        { "value": "top_left", "label": "Top left" },
+        { "value": "bottom_right", "label": "Bottom right" },
+        { "value": "bottom_left", "label": "Bottom left" },
+        { "value": "inline", "label": "Inline" }
+      ],
+      "default": "top_right"
+    }
+  ]
+}
+{% endschema %}

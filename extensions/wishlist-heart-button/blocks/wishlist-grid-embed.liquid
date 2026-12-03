@@ -1,0 +1,50 @@
+<div
+  hidden
+  data-wishlist-grid-config
+  data-button-size="{{ block.settings.button_size }}"
+  data-heart-color="{{ block.settings.heart_color }}"
+  data-position="{{ block.settings.position }}"
+  data-label-add="{{ 'wishlist.add' | t | escape }}"
+  data-label-remove="{{ 'wishlist.remove' | t | escape }}"
+  data-proxy-url="/apps/wishlist"
+></div>
+
+{{ 'wishlist-heart-button.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'wishlist-heart-button.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Wishlist grid hearts",
+  "target": "body",
+  "settings": [
+    {
+      "type": "range",
+      "id": "button_size",
+      "min": 44,
+      "max": 72,
+      "step": 4,
+      "unit": "px",
+      "label": "Button size",
+      "default": 48
+    },
+    {
+      "type": "color",
+      "id": "heart_color",
+      "label": "Outline heart color",
+      "default": "#1f2937"
+    },
+    {
+      "type": "select",
+      "id": "position",
+      "label": "Position on product image",
+      "options": [
+        { "value": "top_right", "label": "Top right" },
+        { "value": "top_left", "label": "Top left" },
+        { "value": "bottom_right", "label": "Bottom right" },
+        { "value": "bottom_left", "label": "Bottom left" }
+      ],
+      "default": "top_right"
+    }
+  ]
+}
+{% endschema %}
